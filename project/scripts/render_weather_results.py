@@ -24,7 +24,7 @@ Exécution validée : `{report['run_id']}`. Bronze → Silver → Gold : passed.
 | Indicateur | Résultat |
 |---|---:|
 | Accidents conservés (Grande-Bretagne, 2021–2025) | {metrics['rows']:,} |
-| Dans la boîte londonienne, année 2023 | {metrics['in_scope']:,} |
+| Dans la boîte londonienne, années 2021–2025 | {metrics['in_scope']:,} |
 | Météo reconstruite et appariée | {metrics['matched']:,} |
 | Couverture du périmètre choisi | {metrics['coverage_in_scope_pct']} % |
 | Couverture de l'ensemble national | {metrics['matched'] / metrics['rows'] * 100:.3f} % |
@@ -42,7 +42,7 @@ Exécution validée : `{report['run_id']}`. Bronze → Silver → Gold : passed.
 
 ## Lecture des résultats
 
-L'accord mesure la concordance entre deux descriptions différentes : un relevé policier local et une réanalyse horaire sur grille. Un désaccord ne désigne pas une erreur certaine de l'une des sources. Le seuil de vent de 40 km/h est une convention du projet. La couverture est limitée au périmètre londonien de 2023 et ne doit pas être présentée comme un enrichissement météo national complet.
+L'accord mesure la concordance entre deux descriptions différentes : un relevé policier local et une réanalyse horaire sur grille. Un désaccord ne désigne pas une erreur certaine de l'une des sources. Le seuil de vent de 40 km/h est une convention du projet. La couverture est limitée au périmètre londonien sur 2021–2025 et ne doit pas être présentée comme un enrichissement météo national complet.
 
 Le travail Silver ajouté comprend acquisition traçable, normalisation JSON, contrôle des unités et clés, gestion des changements d'heure, rapprochement spatial et temporel, reconstruction indépendante, statuts d'exclusion et analyse de désaccord. Les totaux des deux nouvelles tables Gold se réconcilient avec tous les accidents, y compris ceux hors périmètre.
 
@@ -65,7 +65,7 @@ Le travail Silver ajouté comprend acquisition traçable, normalisation JSON, co
                 color="white" if np.log1p(value) > im.get_clim()[1] * .6 else "black")
     ax.set(xticks=range(8), xticklabels=range(1, 9), yticks=range(7), yticklabels=range(1, 8),
            xlabel="Reconstructed STATS19-like code", ylabel="Police STATS19 code",
-           title=f"Independent weather reconstruction — London box, 2023\nComparable collisions: {metrics['comparable']:,}; agreement: {metrics['agreement_pct']}%")
+           title=f"Independent weather reconstruction — London box, 2021–2025\nComparable collisions: {metrics['comparable']:,}; agreement: {metrics['agreement_pct']}%")
     fig.colorbar(im, ax=ax, label="log(1 + collision count)")
     fig.tight_layout()
     fig.savefig(output / "weather_confusion.png", dpi=160)
@@ -75,7 +75,7 @@ Le travail Silver ajouté comprend acquisition traçable, normalisation JSON, co
         paragraphs = [
             "Faustine Caux and Jules Gombert — Group 16",
             "Independent source: ECMWF/Copernicus ERA5 via Open-Meteo.\nHourly reanalysis; 0.25 degree request grid. CC BY 4.0.",
-            "Executed scope: London bounding box, full year 2023.\nLatitude 51.25–51.75; longitude -0.50–0.25.\nAll national collisions remain in the pipeline.",
+            "Executed scope: London bounding box, 2021–2025.\nLatitude 51.25–51.75; longitude -0.50–0.25.\nAll national collisions remain in the pipeline.",
             f"National collisions retained: {metrics['rows']:,}\nIn scope: {metrics['in_scope']:,}; matched: {metrics['matched']:,}\nLocal coverage: {metrics['coverage_in_scope_pct']}%\nComparable police codes 1–7: {metrics['comparable']:,}\nAgreement: {metrics['agreement_pct']}%",
             "Silver engineering added:\nImmutable JSON snapshots and SHA-256 provenance.\nArray normalization, units and unique-key checks.\nLondon wall time to UTC, explicit DST exclusions.\nNearest-hour join, at most 30 minutes.\nHaversine distance check using returned API coordinates.\nIndependent WMO/wind classification; police values preserved.\nCoverage, exclusions, confusion matrix and grain checks.",
             "Limits: regional coverage, gridded hourly estimates, local phenomena.\nWind threshold 40 km/h is a project convention.\nDisagreement does not establish police or model error.\nRetrospective matching can use a later hourly observation.\nPrecipitation is a preceding-hour sum, not minute-level rainfall.",
@@ -92,7 +92,7 @@ Le travail Silver ajouté comprend acquisition traçable, normalisation JSON, co
 
     # A small runnable notebook, separate from the historical baseline notebook.
     cells = [
-        {"cell_type": "markdown", "metadata": {}, "source": ["# Extension Silver : météo indépendante\n", "ERA5 via Open-Meteo, boîte londonienne en 2023. Voir `reports/weather_methodology.md`. Les autres accidents restent hors périmètre.\n"]},
+        {"cell_type": "markdown", "metadata": {}, "source": ["# Extension Silver : météo indépendante\n", "ERA5 via Open-Meteo, boîte londonienne sur 2021–2025. Voir `reports/weather_methodology.md`. Les autres accidents restent hors périmètre.\n"]},
         {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": [
             "from pathlib import Path\n", "import json\n", "import pandas as pd\n",
             "root = Path.cwd() if (Path.cwd() / 'reports').exists() else Path.cwd().parent\n",

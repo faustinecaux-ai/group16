@@ -6,22 +6,37 @@
 \usepackage{graphicx,booktabs,array,xcolor,fancyhdr}
 \usepackage[font=small,labelfont=bf,hypcap=false]{caption}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A Trusted Silver Layer for Great Britain Road Collision Analysis},pdfauthor={Faustine Caux and Jules Gombert},pdfsubject={DAT535 project report, University of Stavanger}}
+\hypersetup{
+  pdftitle={A Trusted Silver Layer and Weather Enrichment for Great Britain Road Collision Analysis},
+  pdfauthor={Faustine Caux and Jules Gombert},
+  pdfsubject={DAT535 project report, University of Stavanger}
+}
 \definecolor{accent}{RGB}{25,83,105}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DAT535 --- STATS19 Data Pipeline}\fancyhead[R]{\small Group 16}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small DAT535 --- STATS19 Data Pipeline and Weather Extension}
+\fancyhead[R]{\small Group 16}
+\fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
 \newcommand{\heading}[1]{\section*{\color{accent}#1}}
 \newcommand{\subheading}[1]{\subsection*{#1}}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
 \begin{document}
 \begin{center}
-{\LARGE\bfseries A Trusted Silver Layer for Great Britain\\[4pt] Road Collision Analysis}\par
-{\large Bronze--Silver--Gold batch processing with PySpark}\par
+{\LARGE\bfseries A Trusted Silver Layer and Weather Enrichment for Great Britain\\[4pt] Road Collision Analysis}\par
+{\large Bronze--Silver--Gold batch processing with PySpark and external weather data}\par
 \textbf{Faustine Caux and Jules Gombert}\\[3pt]
 University of Stavanger\\[3pt]
-Group 16 \quad | \quad DAT535 \quad | \quad 11 November 2026
+Group 16 \quad | \quad DAT535 \quad | \quad 27 November 2026
 \end{center}
+
+\begin{center}
+{\large\bfseries Part I --- STATS19 batch pipeline and Gold analysis}
+\end{center}
+
 \heading{1. Problem, data and project scope}
 The project transforms Department for Transport (DfT) STATS19 data into reusable, validated analytical tables. Its main engineering contribution is the Silver layer: retaining the correct record grains, interpreting official codes and checking relationships before publication. A focused Gold analysis demonstrates how those tables can answer the following question:
 
@@ -31,10 +46,13 @@ The intended consumer is a road safety analyst choosing groups for closer local 
 
 \begin{center}
 \begin{tabular}{lrr}
-\toprule Source table & Records & CSV size (decimal MB)\\\midrule
+\toprule
+Source table & Records & CSV size (decimal MB)\\
+\midrule
 Collisions & 513,801 & 97.67\\
 Vehicles & 937,265 & 103.74\\
-Casualties & 652,821 & 53.69\\\bottomrule
+Casualties & 652,821 & 53.69\\
+\bottomrule
 \end{tabular}
 \end{center}
 
@@ -46,10 +64,10 @@ Bronze preserves the three raw CSVs and reference guide. Silver publishes collis
 The implementation uses Python 3.11, Spark 3.5.0 and Java 8 on the course VM. Separate development and production configuration files share the input snapshot but select different output directories. The repository contains source code, configuration, reference metadata and presentation evidence. Large raw inputs and generated layer directories are excluded from Git. Reproduction requires the externally retained CSVs whose hashes match the versioned baseline.
 
 From the \code{project} directory, the main commands are:
-\begin{quote}\small\ttfamily
-bash scripts/run\_tests.sh\\
-bash scripts/run\_project.sh --env dev\\
-python scripts/render\_results.py --env dev
+\begin{quote}\small
+\code{bash scripts/run_tests.sh}\\
+\code{bash scripts/run_project.sh --env dev}\\
+\code{python scripts/render_results.py --env dev}
 \end{quote}
 The last command runs in the documented Python environment. Paths and Spark settings can be overridden without editing transformations.
 
@@ -61,23 +79,27 @@ Bronze acquisition is manual. The validator checks input presence, non-zero size
 \subheading{A relational Silver model}
 \begin{center}\small
 \begin{tabular}{lp{49mm}p{67mm}}
-\toprule Table & Grain & Key\\\midrule
+\toprule
+Table & Grain & Key\\
+\midrule
 Collisions & One reported collision & \code{collision_index}\\
 Vehicles & One vehicle within a collision & \code{collision_index}, \code{vehicle_reference}\\
-Casualties & One casualty within a collision & \code{collision_index}, \code{casualty_reference}\\\bottomrule
-\end{tabular}\end{center}
+Casualties & One casualty within a collision & \code{collision_index}, \code{casualty_reference}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 A direct collision-level join of vehicles and casualties would multiply records: two vehicles and three casualties yield six joined rows. Instead, each child table is aggregated independently before joining its counts and attributes to collisions. The enriched table must retain exactly one row per collision. The original three tables remain available for other analytical questions, avoiding a flattened model tied to one report.
 
 \begin{center}
-\includegraphics[width=\linewidth,height=45mm,keepaspectratio]{../figures/silver_model.pdf}
+\includegraphics[width=\linewidth,height=45mm,keepaspectratio]{figures/silver_model.png}
 \captionof{figure}{Independent child aggregation preserves collision grain before enrichment.}
 \end{center}
 
 \subheading{Targeted transformations}
 Numeric CSV types are inferred, with collision identifiers, reference strings and time explicitly preserved as text. This protects leading zeroes and avoids interpreting an \code{HH:mm} value as a timestamp. Dates are parsed into Spark dates; month, hour and weekend fields are derived. Conversion failures and inconsistencies against source year and weekday are counted.
 
-Official labels are added for seven categorical fields: collision severity, casualty severity, weather, lighting, road surface, road type and vehicle type. The original codes remain available. Recognised unknown categories are distinguished from codes absent from the selected guide. Main severity codes remain distinct from enhanced severity categories; no severity adjustment is applied.
+Official labels are added for seven categorical fields: collision severity, casualty severity, STATS19 weather, lighting, road surface, road type and vehicle type. The original codes remain available. Recognised unknown categories are distinguished from codes absent from the selected guide. Main severity codes remain distinct from enhanced severity categories; no severity adjustment is applied. The weather categories described here are the original police-reported STATS19 values; the independent external weather enrichment is presented in Part II.
 
 Age code $-1$ means ``Data missing or out of range''. Keeping it in a numerical average would bias the result; deleting the whole record would lose useful information. Silver therefore preserves source ages and adds nullable clean columns. Negative ages become null there, while unexpected negative codes trigger review. Zero is valid for casualties. For example, $-1,20,40$ becomes null, 20, 40: the recorded-age average is 30, with a denominator of two, and all three records remain.
 
@@ -88,18 +110,22 @@ Similarly, a clean speed-limit column retains the six recognised public-highway 
 The reference development run is \code{20261110T150552746288Z}. Its Silver report passed all implemented gates. Input and output counts agree at every source grain:
 \begin{center}
 \begin{tabular}{lrrrr}
-\toprule Table & Input & Output & Missing keys & Duplicate excess\\\midrule
+\toprule
+Table & Input & Output & Missing keys & Duplicate excess\\
+\midrule
 Collisions & 513,801 & 513,801 & 0 & 0\\
 Vehicles & 937,265 & 937,265 & 0 & 0\\
-Casualties & 652,821 & 652,821 & 0 & 0\\\bottomrule
-\end{tabular}\end{center}
+Casualties & 652,821 & 652,821 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 There were no unmatched collision relationships, casualty-to-vehicle orphans, parent/child year mismatches, or discrepancies between observed child counts and source collision counters. There were no date/time conversion failures, calendar inconsistencies, unsupported speed values or unmapped codes in the seven decoded fields. All four Silver Parquet tables were reloaded and checked for row-count and data-type agreement.
 
 The report also records limitations rather than hiding them: 142,240 driver ages and 14,106 casualty ages use the missing-age code; 53 longitudes and 53 latitudes are absent; three speed limits are coded missing. Recorded ages span 1--105 for drivers and 0--105 for casualties. These extrema are observations, not independent validation of each age. Coordinate range checks establish global plausibility, not geographic accuracy. No source records were removed.
 
 \begin{center}
-\includegraphics[width=\linewidth,height=43mm,keepaspectratio]{../figures/silver_age_quality.pdf}
+\includegraphics[width=\linewidth,height=43mm,keepaspectratio]{figures/silver_age_quality.png}
 \captionof{figure}{Missing-age information is made explicit without removing records. Source age null counts are zero; populated missing codes explain the clean-column nulls.}
 \end{center}
 
@@ -117,13 +143,17 @@ The saved test evidence records \textbf{17 successful tests}. Small synthetic fi
 
 \begin{center}\small
 \begin{tabular}{p{40mm}p{112mm}}
-\toprule Test area & Behaviour checked\\\midrule
+\toprule
+Test area & Behaviour checked\\
+\midrule
 Identifiers and grain & Leading zeroes and time text survive CSV loading; missing and duplicate keys are detected at the correct grain.\\
 Codes and preparation & Guide-derived severity lists stay distinct; unknown codes are retained; clean ages exclude negative codes; invalid dates and unknown speeds are handled.\\
 Enrichment & Two vehicles and three casualties produce one enriched collision with the expected child counts, rather than six joined rows.\\
 Publication and lineage & Failed and review-required runs preserve successful pointers; Gold refuses unvalidated Silver; Bronze detects input changes.\\
-End-to-end analysis & Totals reconcile; vehicle memberships are deduplicated; pooled and annual profiles use the correct reference populations.\\\bottomrule
-\end{tabular}\end{center}
+End-to-end analysis & Totals reconcile; vehicle memberships are deduplicated; pooled and annual profiles use the correct reference populations.\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 The failed-update integration test removes one vehicle from a previously valid fixture. Silver detects the inconsistency and requires review; Gold is skipped, and the previous Silver and Gold pointers remain unchanged. Expected failure messages in this test are successful detection, rather than a failing suite. This provides stronger evidence than checking only a valid example.
 
@@ -135,26 +165,30 @@ Transformations use built-in DataFrame operations; the monthly Gold summary uses
 A separate experiment compares the same three-column yearly aggregation on CSV and Silver Parquet. An explicit CSV schema, no Spark cache and alternating format order make the comparison more interpretable. All query results match:
 \begin{center}
 \begin{tabular}{lrrrr}
-\toprule Format & Trial 1 (s) & Trial 2 (s) & Trial 3 (s) & Median (s)\\\midrule
+\toprule
+Format & Trial 1 (s) & Trial 2 (s) & Trial 3 (s) & Median (s)\\
+\midrule
 CSV & 6.0336 & 1.0380 & 0.7430 & 1.0380\\
-Parquet & 1.4044 & 0.3758 & 0.2923 & 0.3758\\\bottomrule
-\end{tabular}\end{center}
+Parquet & 1.4044 & 0.3758 & 0.2923 & 0.3758\\
+\bottomrule
+\end{tabular}
+\end{center}
 The Parquet plan shows a batched three-column scan; both formats use partial aggregation and a shuffle. Uncontrolled JVM warm-up, OS page cache and VM load prevent a general speedup claim. The benchmark references an earlier validated run on the same snapshot. A killed process during concurrent Spark activity motivated sequential runs with conservative memory settings on the 8 GB VM.
 
 \newpage
 \heading{5. Gold: a focused application of validated Silver}
-Gold demonstrates the analytical value of Silver through 180 pooled profiles and 803 observed annual profile combinations. Monthly, hourly, weather, lighting, road-type, speed-limit, weekend and vehicle-type summaries complete the ten outputs. Exclusive summaries reconcile to Silver globally and, for annual profiles, within each year. Vehicle-type groups overlap and cannot be summed into an overall total.
+Gold demonstrates the analytical value of Silver through 180 pooled profiles and 803 observed annual profile combinations. Monthly, hourly, STATS19-weather, lighting, road-type, speed-limit, weekend and vehicle-type summaries complete the ten outputs. Exclusive summaries reconcile to Silver globally and, for annual profiles, within each year. Vehicle-type groups overlap and cannot be summed into an overall total. The weather summary in this part uses the original STATS19 police-reported weather codes, not the ERA5-based reconstruction introduced in Part II.
 
 \textbf{Daylight / single carriageway / 30 mph accounts for the largest severe caseload: 35,130 fatal or serious collisions, or 28.247\% of all severe collisions.} The five leading profiles contain 78,008 severe cases (62.725\%). Across the snapshot, 124,366 of 513,801 recorded collisions are fatal or serious (24.205\%).
 
 \begin{center}
-\includegraphics[width=\linewidth,height=67mm,keepaspectratio]{../figures/report_profiles.pdf}
+\includegraphics[width=\linewidth,height=67mm,keepaspectratio]{figures/report_profiles.png}
 \captionof{figure}{Absolute caseload and within-profile severity answer different questions. The dashed line is the overall severe proportion (24.205\%).}
 \end{center}
 The leading profile's within-profile severe proportion is 22.512\%, below the overall 24.205\%. Its share of all collisions is 30.371\%, compared with 28.247\% of severe cases: a gap of $-2.124$ percentage points. Its large caseload accompanies a large recorded collision population. Darkness without lighting / single carriageway / 60 mph has fewer severe cases (5,006), but a higher severe proportion (37.125\%). Its severe-case share exceeds its share of all collisions by 1.401 points. Neither comparison measures traffic exposure.
 
 \begin{center}
-\includegraphics[width=\linewidth,height=60mm,keepaspectratio]{../figures/report_profile_years.pdf}
+\includegraphics[width=\linewidth,height=60mm,keepaspectratio]{figures/report_profile_years.png}
 \captionof{figure}{Pooled leading profiles followed across years, using each year's severe-case total as the denominator.}
 \end{center}
 \textbf{The same five profiles retain ranks 1--5 in the same order every year from 2021 to 2025.} The leading profile has a negative severe-minus-all share gap in all five years; the unlit 60 mph comparison has a positive gap in all five. This is descriptive consistency within the observed period. Selection uses pooled data, and reporting changes remain relevant.
@@ -162,23 +196,140 @@ The leading profile's within-profile severe proportion is 22.512\%, below the ov
 An analyst can use these groups to select local investigations, then obtain location, traffic-exposure and infrastructure information. The outputs cannot rank risk per kilometre or determine the effect of changing lighting or speed limits. Gold serves as a concrete consumer of Silver, rather than replacing its reusable model with a single ranking.
 
 \newpage
-\heading{6. Delivery, limitations and conclusion}
+\begin{center}
+{\large\bfseries Part II --- External weather data integration and analysis}
+\end{center}
+
+\heading{7. Motivation, source and geographical scope}
+The first part of the project analyses weather as reported by police in STATS19. Those values are useful for national summaries, but they are not an independent measurement of the atmospheric conditions at the collision location and time. The weather extension therefore adds an external source to the Silver layer and compares the reconstructed conditions with the original police-reported categories. The objective is to evaluate a reproducible enrichment method, not to declare either source the ground truth.
+
+The independent source is ECMWF/Copernicus ERA5 reanalysis, accessed through the Open-Meteo Historical Weather API. The data are hourly and are requested on a 0.25-degree grid. The source is attributed under the Creative Commons Attribution 4.0 licence (CC BY 4.0). The extension covers the five-year period from 1 January 2021 to 31 December 2025.
+
+The executed geographical scope is a London bounding box:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Parameter & Scope\\
+\midrule
+Latitude & 51.25 to 51.75\\
+Longitude & $-0.50$ to $0.25$\\
+Request grid spacing & $0.25^\circ$\\
+Grid cells used & 12\\
+Maximum permitted spatial distance & 30 km\\
+\bottomrule
+\end{tabular}
+\end{center}
+This rectangle is a technical study area; it is not a claim that the bounding box exactly matches the administrative boundary of Greater London. The enrichment is therefore regional, not nationwide. All 513,801 national STATS19 collisions remain in the pipeline. Collisions outside the specified box are marked outside the weather extension's scope; they are not deleted from the national dataset.
+
+\subheading{Why use an independent source?}
+An external reanalysis makes it possible to compare police-reported weather categories with conditions estimated independently from meteorological data. It also illustrates how a new source can be incorporated without replacing original fields or changing the grain of the existing collision table. The comparison is descriptive: different classification systems, spatial resolution and observation timing can all produce disagreement.
+
+\newpage
+\heading{8. Weather ingestion, provenance and Silver integration}
+\subheading{Explicit acquisition and immutable snapshots}
+Weather acquisition is implemented as a separate network step in \code{scripts/ingest_weather.py}. The downloaded hourly responses are retained as JSON snapshots rather than being fetched implicitly every time the main pipeline runs. This separates external data acquisition from deterministic processing and allows later runs to use the archived input. Each snapshot is accompanied by provenance information and a SHA-256 digest, making changes to the retained source files detectable.
+
+The ingestion layer normalises the API response arrays into records, standardises units and checks the uniqueness of the weather keys used for downstream matching. These checks are important because the API response is structured as parallel arrays, while the Silver transformations operate on tabular records. The archived data cover the requested period with the additional temporal buffer needed to support local-time conversion at the boundaries; the analytical scope remains 2021--2025.
+
+\subheading{Integration without losing STATS19 information}
+The weather data are loaded from the Bronze archive and used to enrich the collision-level Silver table. The original STATS19 weather code is preserved. Reconstructed external weather fields are added alongside it, so analysts can inspect both values and the match metadata. The extension does not overwrite the police-reported field, remove collisions outside London or change the one-row-per-collision grain.
+
+The normal Bronze--Silver--Gold pipeline can consume the retained weather archive without making a live API request. Re-running the separate ingestion step is an explicit decision, which helps keep network access, source provenance and analytical processing distinct. This also means that an archived snapshot, rather than a changing remote endpoint, is the input to a reproducible analysis.
+
+\subheading{Weather fields and classification}
+The extension uses the source's WMO weather-code information and wind observations to derive an independent weather classification. Wind speed is normalised to kilometres per hour. A threshold of 40 km/h is used to flag strong wind; this is a project convention chosen for the analysis, not an official STATS19 or universal meteorological severity threshold. The original police values and the reconstructed categories remain separate throughout Silver and the comparison.
+
+Precipitation is interpreted as a preceding-hour accumulation, not as a minute-level rainfall observation at the exact collision instant. This distinction matters when interpreting a match close to an hourly boundary. The reconstructed category should consequently be read as an hourly, gridded estimate associated with a collision, rather than a direct observation of the precise road conditions.
+
+\newpage
+\heading{9. Temporal and spatial matching methodology}
+\subheading{Local collision time and daylight-saving transitions}
+STATS19 records collision date and local clock time. Weather timestamps are matched on a UTC timeline, so the collision's local wall-clock time must first be interpreted in the Europe/London time zone and converted to UTC. Daylight-saving transitions create two special cases. During the autumn clock change, a local time can occur twice and is therefore ambiguous without an additional offset. During the spring clock change, some local times do not exist. The extension records these cases explicitly rather than silently guessing a timestamp.
+
+The matching process excludes 20 collisions with ambiguous local times and one collision with a nonexistent local time. These are explicit time-conversion exclusions, not missing weather observations. For eligible collisions, the nearest hourly weather record is selected only when it is within 30 minutes of the collision timestamp. A nearest-hour match may refer to the following hourly observation; the matching is retrospective and does not imply that the selected observation was available at the time of the collision.
+
+\subheading{Spatial proximity}
+A temporal candidate is not sufficient on its own: the weather estimate must also be geographically close to the collision. The extension calculates great-circle distance using the Haversine formula between the collision coordinates and the coordinates returned with the selected API data. A match is accepted only when this distance is no more than 30 km. This provides an explicit spatial tolerance instead of assuming that the nearest requested grid point is always representative.
+
+Among the accepted matches, the largest observed distance is 16.338 km. The configured 30 km value is a maximum acceptance threshold, not the typical matching distance. The largest observed temporal difference is 30 minutes, equal to the configured time tolerance.
+
+\subheading{Match status and auditability}
+Every collision receives a status that distinguishes being outside the geographical scope, successful matching and local-time conversion exclusions. This makes the denominator for coverage visible and prevents out-of-scope national records from being confused with failed matches. Coverage, excluded records, key uniqueness, output grain and the comparison results are recorded in generated quality evidence.
+
+\newpage
+\heading{10. Weather results and comparison with STATS19}
+\subheading{Coverage of the geographical study area}
+The five-year national snapshot contains 513,801 collisions. Of these, 124,378 fall within the London bounding box. Weather was successfully matched to 124,357 of those in-scope collisions, giving local matching coverage of 99.983\%.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Weather matching status & Collisions & Interpretation\\
+\midrule
+Matched & 124,357 & In scope and successfully enriched\\
+Ambiguous local time & 20 & Excluded at autumn DST transition\\
+Nonexistent local time & 1 & Excluded at spring DST transition\\
+Outside scope & 389,423 & Outside the London bounding box\\
+\midrule
+Total national collisions & 513,801 & All retained in STATS19\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 21 in-scope records not matched are explained by the two daylight-saving time cases above. They are not evidence of a general API coverage problem. The 389,423 outside-scope records remain part of the national STATS19 pipeline and are not counted in the local weather-coverage denominator.
+
+\subheading{Agreement with police-reported weather categories}
+The comparison is restricted to records where the police-reported weather category is one of the comparable STATS19 codes 1--7. This leaves 110,448 comparable matched records. The reconstructed weather category agrees with the police-reported category for 91,651 records, an agreement rate of 82.981\% within this comparison population.
+
+\begin{center}
+\includegraphics[width=0.90\linewidth,height=80mm,keepaspectratio]{../weather_confusion.png}
+\captionof{figure}{Confusion matrix comparing the reconstructed ERA5-based weather categories with comparable STATS19 police-reported weather codes. The comparison is restricted to STATS19 codes 1--7.}
+\end{center}
+
+The confusion matrix provides more information than the aggregate agreement rate: it shows which categories are most often aligned and where disagreements are concentrated. The overall percentage should not be interpreted as an accuracy score against verified ground truth. The two sources differ in purpose and representation: STATS19 is a police-reported categorical assessment, whereas ERA5 is a gridded hourly reanalysis. Differences can arise from category mapping, local road conditions, spatial averaging, timing and the limits of the weather model.
+
+\subheading{Run and supporting evidence}
+The five-year weather results in this report use Silver/Gold source run \code{20261127T171117539051Z}. The generated evidence includes \code{reports/weather_quality.json}, \code{reports/weather_comparison.csv}, \code{reports/weather_reconstructed.csv}, \code{reports/weather_results.md} and the confusion-matrix figure. The companion methodology file records the detailed matching assumptions and quality checks. The reported coverage and agreement percentages use the denominators stated above.
+
+\newpage
+\heading{11. Interpretation, limitations and discussion}
+The extension demonstrates that a large proportion of collisions within the chosen London bounding box can be enriched using an independent hourly weather source while retaining the original national STATS19 records. The 99.983\% local matching coverage indicates that the configured temporal and spatial rules found a weather record for nearly all in-scope collisions. It does not establish that the selected estimate perfectly represents conditions at the exact collision location.
+
+The 82.981\% agreement rate is a measure of correspondence between two categorical representations, not a verdict that one source is correct and the other is wrong. STATS19 categories are recorded by police after an incident and may reflect the conditions observed or reported at the scene. ERA5 is a retrospective, gridded reconstruction with hourly temporal resolution. Neither is a minute-by-minute roadside measurement for every collision.
+
+Several limitations therefore matter when interpreting the results:
+\begin{itemize}
+  \item \textbf{Regional scope.} Weather matching is performed only within the London bounding box. The extension does not provide national weather coverage, and the rectangle is not identical to an administrative boundary.
+  \item \textbf{Spatial resolution.} A 0.25-degree request grid and a maximum 30 km distance allow regional matching, but cannot represent every local variation caused by buildings, terrain or highly localised weather.
+  \item \textbf{Hourly resolution.} The nearest-hour rule permits a difference of up to 30 minutes. The selected observation can be later than the collision time, so this is retrospective association rather than a real-time forecast or observation.
+  \item \textbf{Precipitation semantics.} Precipitation is treated as a preceding-hour accumulation, not minute-level rainfall at the collision instant.
+  \item \textbf{Classification choices.} The 40 km/h strong-wind threshold is a project convention. The mapping between WMO information and police-reported categories is an analytical choice and may contribute to disagreement.
+  \item \textbf{DST exclusions.} Ambiguous and nonexistent local times are explicitly excluded. This improves temporal correctness but leaves 21 in-scope collisions without an external match.
+\end{itemize}
+
+The weather extension is therefore best understood as an additional analytical feature and a reproducible data-engineering experiment. It preserves the raw police-reported value, makes the external matching logic visible and reports both coverage and disagreement. Further work could test alternative spatial tolerances, other temporal matching rules, different wind thresholds and a broader geographical scope. Such changes should be evaluated as separate configurations so that their effects on coverage and agreement can be compared transparently.
+
+\newpage
+\heading{12. Delivery and overall conclusion}
 \subheading{CI/CD and operational delivery}
 The project is merged into \code{main} at commit \code{e79206d}. The development workflow runs fixture tests on pushes to \code{dev}, same-repository pull requests targeting \code{dev}/\code{main}, and manual dispatch. Fork pull requests are excluded from the self-hosted test job. Test logs are retained as artifacts; legacy labs remain optional manual jobs.
 
 The current production workflow runs on pushes to \code{main} or manual dispatch, executes tests followed by Bronze--Silver--Gold against the VM's external snapshot, then generates presentation artifacts. It uses a persistent production directory and the \code{main} environment. \textbf{Execution is triggered by a main-branch push or manual dispatch; no periodic schedule is currently enabled.} Environment approvals and required branch checks depend on GitHub settings and cannot be inferred from YAML or the merge. The retained production manifest identifies run \code{20261110T180208676518Z}. It establishes a passed execution in the production directory; the manifest alone does not identify the triggering GitHub event or establish environment approvals.
 
 \subheading{Assessment artifacts and reproduction}
-The repository entry point links this report, the executed notebook, analytical results and Silver quality evidence. The PDF and editable LaTeX source form the project report. A versioned copy of the reference Silver JSON report allows its key counts, schemas and checks to be inspected without the raw data or a running Spark installation. The report's new model, missing-age and profile figures can be regenerated from versioned evidence using \code{scripts/render_report_figures.py}.
+The repository entry point links this report, the executed notebook, analytical results and Silver quality evidence. The PDF and editable LaTeX source form the project report. A versioned copy of the reference Silver JSON report allows its key counts, schemas and checks to be inspected without the raw data or a running Spark installation. The report's model, missing-age and profile figures can be regenerated from versioned evidence using \code{scripts/render_report_figures.py}. Weather figures and comparison tables are generated from the retained weather source archive and the validated Silver/Gold outputs.
 
-Full reproduction additionally requires the original input snapshot and compatible Java/Spark/Python installations. Launchers accept external Bronze and output paths; the full pipeline manifest identifies a consistent run. Raw CSVs and generated layer datasets remain outside Git. Runtime directories are retained locally; long-term use requires a retention policy and monitoring of failed as well as successful attempts.
+Full reproduction additionally requires the original STATS19 input snapshot, the archived weather JSON snapshots and compatible Java/Spark/Python installations. Launchers accept external Bronze and output paths; the full pipeline manifest identifies a consistent run. Raw CSVs and generated layer datasets remain outside Git. Runtime directories are retained locally; long-term use requires a retention policy and monitoring of failed as well as successful attempts.
 
 \subheading{Reflection and conclusion}
-The strongest engineering choice is preserving relational grain while making publication depend on measured quality. Official-code interpretation prevents misleading age calculations; separate child aggregation prevents inflated collision counts. Keeping raw codes and nullable prepared fields improves traceability, although downstream users must still choose valid denominators.
+The strongest engineering choice in the STATS19 pipeline is preserving relational grain while making publication depend on measured quality. Official-code interpretation prevents misleading age calculations; separate child aggregation prevents inflated collision counts. Keeping raw codes and nullable prepared fields improves traceability, although downstream users must still choose valid denominators.
 
-This is a full-snapshot batch pipeline on one VM, not an incremental or multi-node platform. Priorities for expansion are explicit schema contracts, archived input versions, source-change review, retention policies and resource sizing based on measured workloads. The guide reader is tied to the selected workbook layout. Unknown acquisition dates, reporting bias, unadjusted severity and missing traffic exposure remain material limitations.
+The weather extension builds on that foundation by bringing an independent ERA5-based source into Silver without replacing police-reported values or changing the collision grain. It adds explicit provenance, time-zone handling, spatial and temporal matching, classification and comparison evidence. Its high local matching coverage demonstrates the feasibility of the integration, while the confusion matrix and stated limitations prevent the agreement percentage from being overstated.
 
-The central result is Silver: three reusable source-grain tables, collision-level enrichment and explicit evidence of structural consistency. Gold demonstrates their analytical use. The leading severe-case groups are consistent across the five observed years, while case volume and within-profile severity remain distinct. The result supports targeted investigation with clear boundaries on interpretation.
+This remains a full-snapshot batch pipeline on one VM, not an incremental or multi-node platform. Priorities for expansion are explicit schema contracts, archived input versions, source-change review, retention policies and resource sizing based on measured workloads. The guide reader is tied to the selected workbook layout. Unknown acquisition dates, reporting bias, unadjusted severity, regional weather scope and missing traffic exposure remain material limitations.
 
-{\footnotesize\textbf{Sources and evidence.} DfT, \href{https://www.gov.uk/government/statistical-data-sets/road-safety-open-data}{Road safety open data}; DfT, \href{https://www.gov.uk/government/publications/guide-to-severity-adjustments-for-reported-road-casualty-statistics}{Severity adjustment guidance}. Repository evidence: analytical results and performance manifests in the reports directory, the executed analysis notebook and per-run quality reports. Contains public sector information licensed under the Open Government Licence v3.0.}
+The central result is a reusable, quality-checked Silver layer for Great Britain collision data, with Gold summaries demonstrating its analytical use and an additional weather-enrichment workflow demonstrating how an independent source can extend it. Together, the two parts provide a reproducible basis for descriptive road-safety analysis while keeping the limits of the data and conclusions explicit.
+
+\vspace{4pt}
+{\footnotesize\textbf{Sources and evidence.} DfT, \href{https://www.gov.uk/government/statistical-data-sets/road-safety-open-data}{Road safety open data}; DfT, \href{https://www.gov.uk/government/publications/guide-to-severity-adjustments-for-reported-road-casualty-statistics}{Severity adjustment guidance}; ECMWF/Copernicus ERA5 reanalysis accessed through the Open-Meteo Historical Weather API (CC BY 4.0). Repository evidence includes analytical results, performance manifests, per-run quality reports, the weather methodology and quality files, and the generated confusion matrix. STATS19 contains public sector information licensed under the Open Government Licence v3.0.}
+
 \end{document}

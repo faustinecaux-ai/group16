@@ -1,10 +1,10 @@
 # DAT535 — STATS19 Road Collision Pipeline
 
-**Post-presentation Silver extension:** independent weather reconstruction from archived hourly ERA5, with UTC/DST handling, spatial matching, provenance, coverage and police/reanalysis comparison. See the [methodology](reports/weather_methodology.md). Run `python3 scripts/ingest_weather.py` once before the configured pipeline. The executed scope is the London bounding box in 2023; all other collisions remain explicitly outside scope. The original PDF and notebook describe the earlier baseline.
+**Post-presentation Silver extension:** independent weather reconstruction from archived hourly ERA5, with UTC/DST handling, spatial matching, provenance, coverage and police/reanalysis comparison. See the [methodology](reports/weather_methodology.md). Run `python3 scripts/ingest_weather.py` once before the configured pipeline. The executed scope is the London bounding box over 2021–2025; all other collisions remain explicitly outside scope. The PDF and notebook regenerated for the 2021–2025 scope.
 
 [Weather extension results](reports/weather_results.md) · [Supplementary PDF](reports/pdf/weather_extension.pdf) · [Executed weather notebook](notebooks/weather_extension.ipynb) · [Weather quality evidence](reports/weather_quality.json)
 
-Validated extension run: `20261116T133604389268Z`. All 513,801 collisions retained; 25,689 of 25,695 in-scope collisions matched (99.977%). Agreement is 81.53% among 22,577 comparable police codes; six ambiguous local times are excluded. This is 5.000% national weather coverage. Regenerate evidence with `python scripts/render_weather_results.py`; execute the new notebook with `jupyter nbconvert --to notebook --execute --inplace notebooks/weather_extension.ipynb`.
+Validated five-year weather Silver/Gold run: `20261127T171117539051Z`. All 513,801 national collisions remain in the dataset. Within the London bounding box, 124,357 of 124,378 collisions were matched (99.983% local coverage). Agreement with comparable STATS19 weather codes (codes 1--7) is 82.981% across 110,448 records (91,651 agreements). The 21 unmatched in-scope records comprise 20 ambiguous and one nonexistent local time at daylight-saving transitions. Weather enrichment is regional, not nationwide.
 
 **Faustine Caux and Jules Gombert · Group 16 · University of Stavanger**
 

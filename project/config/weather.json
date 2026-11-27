@@ -1,7 +1,7 @@
 {
-  "name": "London bounding box, full year 2023",
-  "start_date": "2023-01-01",
-  "end_date": "2023-12-31",
+  "name": "London bounding box, 2021-2025",
+  "start_date": "2021-01-01",
+  "end_date": "2025-12-31",
   "latitude_min": 51.25,
   "latitude_max": 51.75,
   "longitude_min": -0.5,

@@ -1,15 +1,16 @@
 {
-  "run_id": "20261116T133604389268Z",
+  "run_id": "20261127T171117539051Z",
   "rows": 513801,
-  "in_scope": 25695,
-  "comparable": 22577,
-  "agreements": 18407,
-  "max_distance_km": 16.25106972415862,
+  "in_scope": 124378,
+  "comparable": 110448,
+  "agreements": 91651,
+  "max_distance_km": 16.338190020410387,
   "max_time_delta_minutes": 30.0,
   "status_counts": {
-    "ambiguous_local_time": 6,
-    "outside_scope": 488106,
-    "matched": 25689
+    "ambiguous_local_time": 20,
+    "outside_scope": 389423,
+    "matched": 124357,
+    "nonexistent_local_time": 1
   },
   "rule_version": "era5-weather-v1",
   "source_manifest": {
@@ -18,9 +19,9 @@
     "licence": "CC BY 4.0; attribute Open-Meteo and Copernicus/ECMWF ERA5",
     "model": "era5",
     "config": {
-      "name": "London bounding box, full year 2023",
-      "start_date": "2023-01-01",
-      "end_date": "2023-12-31",
+      "name": "London bounding box, 2021-2025",
+      "start_date": "2021-01-01",
+      "end_date": "2025-12-31",
       "latitude_min": 51.25,
       "latitude_max": 51.75,
       "longitude_min": -0.5,
@@ -31,219 +32,244 @@
     },
     "responses": [
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.25&longitude=-0.25&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:10.215718+00:00",
-        "sha256": "58c8a83d3deb0ee35086d8cf9e7f23db3226618fe50545f29512251d7b0ece83",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.25&longitude=-0.25&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:23.645871+00:00",
+        "sha256": "0fde235187dda1e8caf672941af6aa9c9f3b077b138b0826dfeccb6bf3761d24",
         "cell_id": "205_-1",
-        "file": "205_-1_8461f174d7969037.json"
+        "file": "205_-1_7e4097e92d636e20.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.25&longitude=-0.5&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:12.527769+00:00",
-        "sha256": "ce93a169e75ac4dc532e80ba6acbc20b4ecae3702f2d6c519af2fbd90a1e1cda",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.25&longitude=-0.5&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:26.006967+00:00",
+        "sha256": "d300096727d8c484b60923b5f4281cfaae283c388e2c7b20b580e01f911462b1",
         "cell_id": "205_-2",
-        "file": "205_-2_a590736bca743a4d.json"
+        "file": "205_-2_c6bd55b045e7f2de.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.25&longitude=0.0&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:14.830292+00:00",
-        "sha256": "5e361cb3b29d57151e095674e097a8e57a3d75347e7752112f30dbcea93a56f9",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.25&longitude=0.0&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:28.364260+00:00",
+        "sha256": "2bcd44889249653a31caacc2210a65b27e4c0ea0c685fa353249a0277ad28e63",
         "cell_id": "205_0",
-        "file": "205_0_67f1bbd84a3719cd.json"
+        "file": "205_0_fde62596c7c73cc3.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.25&longitude=0.25&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:17.379798+00:00",
-        "sha256": "2cae3592b102f08fd2de35e78bea1fca18230f0eb9c41649d0d6baddb1044106",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.25&longitude=0.25&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:30.744778+00:00",
+        "sha256": "e928ac78abee936987b8cfb41d43841340e2f2abe43f5468d714e73481178984",
         "cell_id": "205_1",
-        "file": "205_1_c0a3952f4eb8aff7.json"
+        "file": "205_1_bc8821a2061f4cdb.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5&longitude=-0.25&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:20.272730+00:00",
-        "sha256": "1e4c6476cb71cfc64babc1dd23940e35ea00a0f12f45fde23bac6b3c2d9138f9",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5&longitude=-0.25&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:33.109860+00:00",
+        "sha256": "826c2425f9c29532c6f6c160fad337efa3bbe0f005a3721b3880ec5b9200ee7b",
         "cell_id": "206_-1",
-        "file": "206_-1_352a5cd067ea0d34.json"
+        "file": "206_-1_81cf3bc14c08799d.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5&longitude=-0.5&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:23.851297+00:00",
-        "sha256": "2d796010b0443d79809bd77c6bf9f56cac223063c0bf691c121a47ff099464b2",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5&longitude=-0.5&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:35.461736+00:00",
+        "sha256": "d959993054b811a231101a5677f34d56104724793b8b3d3ef874090754c02ff5",
         "cell_id": "206_-2",
-        "file": "206_-2_c52a8f2536a0395b.json"
+        "file": "206_-2_cd9a4de736c7549c.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5&longitude=0.0&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:26.153243+00:00",
-        "sha256": "5bf2f73cd962599301fb5b883703db66391c57168629b04727d4cca4099fdccd",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5&longitude=0.0&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:37.816091+00:00",
+        "sha256": "4ff33b5435c2f00ac8e8680f735f49fadabc9eb003a0a457214496b0943ddeea",
         "cell_id": "206_0",
-        "file": "206_0_08e992ea587126f9.json"
+        "file": "206_0_2d50b964b6681723.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5&longitude=0.25&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:28.446618+00:00",
-        "sha256": "68e2f9c79ca223cae0c41c2304b0184443c340729da55525279e45ded8ae770e",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5&longitude=0.25&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:40.188004+00:00",
+        "sha256": "79efc8aa5e2460844165617b663f872a5304885da998e08823d50118d3f2a457",
         "cell_id": "206_1",
-        "file": "206_1_d738525c1324c1f9.json"
+        "file": "206_1_09d31a65b860abfa.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=-0.25&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:32.250498+00:00",
-        "sha256": "21eeb0be678ab92903c7d6619ecab96bcbd3c88b5d2d8bc832620927c80dc1be",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=-0.25&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:42.544331+00:00",
+        "sha256": "6ffc9b9c7d1a2ade4ed361af3799118ec4b676a5f98fb1bb3e0bd3e6292c53c5",
         "cell_id": "207_-1",
-        "file": "207_-1_cdc879bad3935430.json"
+        "file": "207_-1_74d89e6a600b2c97.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=-0.5&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:34.639683+00:00",
-        "sha256": "d1ed926540e56b94439449356709d0bab7d36d479141498cc7670c97aaf426bb",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=-0.5&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:44.894226+00:00",
+        "sha256": "cfbc916ef4fd2cc2b663cf0cf399c64b96ce9ea04133a42aca83a6c6dc94b048",
         "cell_id": "207_-2",
-        "file": "207_-2_4954f1397dd1892a.json"
+        "file": "207_-2_00a9d648f6612252.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=0.0&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:36.957695+00:00",
-        "sha256": "98716fa1ff1fb84fa8415c20d28379975600169429f7096ac47a11df6bcc7f7f",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=0.0&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:47.318228+00:00",
+        "sha256": "27ae7e73b81f9e6bed4ac1774e1dc4ff3af5ec7122ad008228bad1715d4c65f0",
         "cell_id": "207_0",
-        "file": "207_0_298f4996ea1e0fdf.json"
+        "file": "207_0_6c8b684dd5dcbb5f.json"
       },
       {
-        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=0.25&start_date=2022-12-31&end_date=2024-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
-        "retrieved_at": "2026-11-16T13:20:39.572305+00:00",
-        "sha256": "90260b29a2fb177c6f34d6b2e6b83ef6210c819431c6cf4b896cfbd773128199",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=0.25&start_date=2020-12-31&end_date=2026-01-01&hourly=weather_code%2Cwind_speed_10m%2Ctemperature_2m%2Cprecipitation&models=era5&timezone=GMT&timeformat=unixtime&wind_speed_unit=kmh&cell_selection=nearest",
+        "retrieved_at": "2026-11-27T10:57:49.714245+00:00",
+        "sha256": "9154ab780dd531bde984a231e377170209f55e9f360cb80c6ab6ccf6a3e745bb",
         "cell_id": "207_1",
-        "file": "207_1_2264078e76d0cec3.json"
+        "file": "207_1_8e6a88a7af9278a1.json"
       }
     ]
   },
-  "matched": 25689,
-  "coverage_in_scope_pct": 99.977,
-  "agreement_pct": 81.53,
+  "matched": 124357,
+  "coverage_in_scope_pct": 99.983,
+  "agreement_pct": 82.981,
   "confusion_matrix": [
     {
       "weather_conditions": 1,
       "weather_conditions_reconstructed": 1,
-      "count": 16442
+      "count": 83348
     },
     {
       "weather_conditions": 1,
       "weather_conditions_reconstructed": 2,
-      "count": 2803
+      "count": 12294
     },
     {
       "weather_conditions": 1,
       "weather_conditions_reconstructed": 3,
+      "count": 59
+    },
+    {
+      "weather_conditions": 1,
+      "weather_conditions_reconstructed": 4,
+      "count": 45
+    },
+    {
+      "weather_conditions": 1,
+      "weather_conditions_reconstructed": 5,
+      "count": 47
+    },
+    {
+      "weather_conditions": 2,
+      "weather_conditions_reconstructed": 1,
+      "count": 4152
+    },
+    {
+      "weather_conditions": 2,
+      "weather_conditions_reconstructed": 2,
+      "count": 8120
+    },
+    {
+      "weather_conditions": 2,
+      "weather_conditions_reconstructed": 3,
+      "count": 97
+    },
+    {
+      "weather_conditions": 2,
+      "weather_conditions_reconstructed": 4,
       "count": 13
     },
     {
-      "weather_conditions": 1,
-      "weather_conditions_reconstructed": 4,
-      "count": 10
+      "weather_conditions": 2,
+      "weather_conditions_reconstructed": 5,
+      "count": 55
     },
     {
-      "weather_conditions": 1,
+      "weather_conditions": 3,
+      "weather_conditions_reconstructed": 1,
+      "count": 92
+    },
+    {
+      "weather_conditions": 3,
+      "weather_conditions_reconstructed": 2,
+      "count": 53
+    },
+    {
+      "weather_conditions": 3,
+      "weather_conditions_reconstructed": 3,
+      "count": 102
+    },
+    {
+      "weather_conditions": 3,
       "weather_conditions_reconstructed": 5,
+      "count": 1
+    },
+    {
+      "weather_conditions": 4,
+      "weather_conditions_reconstructed": 1,
+      "count": 663
+    },
+    {
+      "weather_conditions": 4,
+      "weather_conditions_reconstructed": 2,
+      "count": 164
+    },
+    {
+      "weather_conditions": 4,
+      "weather_conditions_reconstructed": 3,
+      "count": 3
+    },
+    {
+      "weather_conditions": 4,
+      "weather_conditions_reconstructed": 4,
+      "count": 35
+    },
+    {
+      "weather_conditions": 4,
+      "weather_conditions_reconstructed": 5,
+      "count": 21
+    },
+    {
+      "weather_conditions": 5,
+      "weather_conditions_reconstructed": 1,
+      "count": 227
+    },
+    {
+      "weather_conditions": 5,
+      "weather_conditions_reconstructed": 2,
+      "count": 536
+    },
+    {
+      "weather_conditions": 5,
+      "weather_conditions_reconstructed": 3,
       "count": 6
     },
     {
-      "weather_conditions": 2,
-      "weather_conditions_reconstructed": 1,
-      "count": 872
-    },
-    {
-      "weather_conditions": 2,
-      "weather_conditions_reconstructed": 2,
-      "count": 1949
-    },
-    {
-      "weather_conditions": 2,
-      "weather_conditions_reconstructed": 3,
-      "count": 44
-    },
-    {
-      "weather_conditions": 2,
+      "weather_conditions": 5,
       "weather_conditions_reconstructed": 4,
-      "count": 1
-    },
-    {
-      "weather_conditions": 2,
-      "weather_conditions_reconstructed": 5,
-      "count": 3
-    },
-    {
-      "weather_conditions": 3,
-      "weather_conditions_reconstructed": 1,
-      "count": 4
-    },
-    {
-      "weather_conditions": 3,
-      "weather_conditions_reconstructed": 2,
-      "count": 15
-    },
-    {
-      "weather_conditions": 3,
-      "weather_conditions_reconstructed": 3,
-      "count": 16
-    },
-    {
-      "weather_conditions": 4,
-      "weather_conditions_reconstructed": 1,
-      "count": 146
-    },
-    {
-      "weather_conditions": 4,
-      "weather_conditions_reconstructed": 2,
-      "count": 29
-    },
-    {
-      "weather_conditions": 4,
-      "weather_conditions_reconstructed": 3,
-      "count": 1
-    },
-    {
-      "weather_conditions": 4,
-      "weather_conditions_reconstructed": 5,
-      "count": 2
+      "count": 13
     },
     {
       "weather_conditions": 5,
-      "weather_conditions_reconstructed": 1,
+      "weather_conditions_reconstructed": 5,
       "count": 46
     },
     {
-      "weather_conditions": 5,
-      "weather_conditions_reconstructed": 2,
-      "count": 123
-    },
-    {
-      "weather_conditions": 5,
-      "weather_conditions_reconstructed": 3,
-      "count": 5
-    },
-    {
-      "weather_conditions": 5,
-      "weather_conditions_reconstructed": 4,
-      "count": 3
+      "weather_conditions": 6,
+      "weather_conditions_reconstructed": 1,
+      "count": 6
     },
     {
       "weather_conditions": 6,
-      "weather_conditions_reconstructed": 1,
+      "weather_conditions_reconstructed": 2,
       "count": 2
     },
     {
       "weather_conditions": 6,
-      "weather_conditions_reconstructed": 2,
+      "weather_conditions_reconstructed": 3,
       "count": 1
     },
     {
       "weather_conditions": 7,
       "weather_conditions_reconstructed": 1,
-      "count": 40
+      "count": 237
     },
     {
       "weather_conditions": 7,
       "weather_conditions_reconstructed": 2,
-      "count": 1
+      "count": 8
+    },
+    {
+      "weather_conditions": 7,
+      "weather_conditions_reconstructed": 3,
+      "count": 2
     }
   ]
 }

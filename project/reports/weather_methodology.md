@@ -6,7 +6,7 @@ Cette extension répond au retour de soutenance : STATS19 contient déjà des ca
 
 Source : [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), modèle **ERA5 explicitement sélectionné**, réanalyse ECMWF/Copernicus. Attribution : Open-Meteo et Copernicus/ECMWF ERA5 ; données sous CC BY 4.0. Les JSON originaux, URL, dates de récupération, coordonnées retournées et SHA-256 sont archivés dans `data/bronze/weather`. Il s'agit d'estimations de réanalyse, pas d'observations sur chaque lieu d'accident.
 
-Périmètre exécuté : boîte londonienne (latitude 51,25–51,75, longitude −0,50–0,25), année 2023 entière, 12 cellules de requête de 0,25°. Cette boîte ne correspond pas aux frontières administratives de Londres. Tous les autres accidents restent présents avec le statut `outside_scope`. La couverture locale doit être distinguée de la couverture nationale. Les bornes sont configurables dans `config/weather.json` ; une extension nécessite une nouvelle acquisition et une nouvelle exécution.
+Périmètre exécuté : boîte londonienne (latitude 51,25–51,75, longitude −0,50–0,25), période 2021–2025, 12 cellules de requête de 0,25°. Cette boîte ne correspond pas aux frontières administratives de Londres. Tous les autres accidents restent présents avec le statut `outside_scope`. La couverture locale doit être distinguée de la couverture nationale. Les bornes sont configurables dans `config/weather.json` ; une extension nécessite une nouvelle acquisition et une nouvelle exécution.
 
 ## Travail de préparation
 
